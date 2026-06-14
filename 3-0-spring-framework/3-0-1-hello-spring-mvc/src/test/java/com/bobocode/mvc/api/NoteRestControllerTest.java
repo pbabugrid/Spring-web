@@ -3,7 +3,6 @@ package com.bobocode.mvc.api;
 import com.bobocode.mvc.data.Notes;
 import com.bobocode.mvc.model.Note;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import lombok.SneakyThrows;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -84,9 +83,8 @@ class NoteRestControllerTest {
 
     @Test
     @Order(5)
-    @SneakyThrows
     @DisplayName("Get method returns stored notes as List<Note>")
-    void getNotesMethodReturnsNoteList() {
+    void getNotesMethodReturnsNoteList() throws Exception {
         var controller = new NoteRestController(notes);
         var noteList = givenNoteList();
         var getNotesMethod = Arrays.stream(NoteRestController.class.getDeclaredMethods())
@@ -177,7 +175,6 @@ class NoteRestControllerTest {
 
     @Test
     @Order(10)
-    @SneakyThrows
     @DisplayName("Add method returns void")
     void addNoteMethodReturnsVoid() {
         var addNoteMethod = Arrays.stream(NoteRestController.class.getDeclaredMethods())
@@ -196,9 +193,8 @@ class NoteRestControllerTest {
 
     @Test
     @Order(11)
-    @SneakyThrows
     @DisplayName("Add method uses storage to add a new note")
-    void addNotePassPostedNote() {
+    void addNotePassPostedNote() throws Exception {
         var note = new Note("Test", "Hello, World!");
         var controller = new NoteRestController(notes);
         var addNoteMethod = Arrays.stream(NoteRestController.class.getDeclaredMethods())
@@ -241,8 +237,7 @@ class NoteRestControllerTest {
         verify(notes).add(note);
     }
 
-    @SneakyThrows
-    private String asJsonString(Object object) {
+    private String asJsonString(Object object) throws com.fasterxml.jackson.core.JsonProcessingException {
         return new ObjectMapper().writeValueAsString(object);
     }
 

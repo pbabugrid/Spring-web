@@ -2,7 +2,6 @@ package com.bobocode.mvc.controller;
 
 import com.bobocode.mvc.data.Notes;
 import com.bobocode.mvc.model.Note;
-import lombok.SneakyThrows;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -86,9 +85,8 @@ class NoteControllerTest {
 
     @Test
     @Order(5)
-    @SneakyThrows
     @DisplayName("Get method returns view name \"notes\"")
-    void getNotesMethodReturnsNotesViewName() {
+    void getNotesMethodReturnsNotesViewName() throws Exception {
         var controller = new NoteController(notes);
         var getNotesMethod = Arrays.stream(controller.getClass().getDeclaredMethods())
                 .filter(
@@ -105,9 +103,8 @@ class NoteControllerTest {
 
     @Test
     @Order(6)
-    @SneakyThrows
     @DisplayName("Get method adds noteList attribute to the model")
-    void getNotesMethodAddsNoteListToTheModel() {
+    void getNotesMethodAddsNoteListToTheModel() throws Exception {
         var noteList = givenNoteList();
         var model = new BindingAwareModelMap();
         var controller = new NoteController(notes);
@@ -169,9 +166,8 @@ class NoteControllerTest {
 
     @Test
     @Order(10)
-    @SneakyThrows
     @DisplayName("Add method returns \"redirect:/notes\"")
-    void addNoteMethodReturnsRedirectToNotes() {
+    void addNoteMethodReturnsRedirectToNotes() throws Exception {
         var controller = new NoteController(notes);
         var addNoteMethod = Arrays.stream(NoteController.class.getDeclaredMethods())
                 .filter(
@@ -189,9 +185,8 @@ class NoteControllerTest {
 
     @Test
     @Order(11)
-    @SneakyThrows
     @DisplayName("Add method uses storage to add a note")
-    void addNotePassPostedNote() {
+    void addNotePassPostedNote() throws Exception {
         var note = new Note("Test", "Hello, World!");
         var controller = new NoteController(notes);
         var addNoteMethod = Arrays.stream(NoteController.class.getDeclaredMethods())
@@ -210,9 +205,8 @@ class NoteControllerTest {
     
     @Test
     @Order(12)
-    @SneakyThrows
     @DisplayName("POST endpoint is completed ✅")
-    void addNote() {
+    void addNote() throws Exception {
         Note note = new Note("Test", "Hello, World!");
 
         mockMvc.perform(post("/notes")
